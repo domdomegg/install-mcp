@@ -51,5 +51,10 @@ html { overflow-x: hidden; }
 .md-content a:hover { color: var(--link-hover); }
 .md-content strong { font-weight: 700; }
 .md-content code { font-family: inherit; font-size: 12px; }
-.md-content pre { background: var(--code-bg); color: var(--code-fg); padding: 12px 14px; border-radius: 4px; overflow-x: auto; margin: 8px 0; }
+.md-content .code-block {
+	--btn-bg: var(--code-fg); --btn-fg: var(--code-bg); --btn-hover: #ccc;
+	display: flex; align-items: flex-start; gap: 10px;
+	background: var(--code-bg); color: var(--code-fg); padding: 12px 14px; border-radius: 4px; margin: 8px 0;
+}
+.md-content pre { flex: 1; overflow-x: auto; }
 .md-content pre code { font-size: 12px; }

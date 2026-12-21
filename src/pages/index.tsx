@@ -1,5 +1,7 @@
 import {useRouter} from 'next/router';
-import {useEffect, useMemo, useState} from 'react';
+import {
+	isValidElement, useEffect, useMemo, useState, type ReactNode,
+} from 'react';
 import Markdown from 'react-markdown';
 import {
 	generateInstallInstructions, clientIds, type ClientId, type ServerInput,
@@ -82,6 +84,18 @@ const CopyButton = ({text}: {text: string}) => {
 	);
 };
 
+// Each code block gets its own copy button, so what's copied can be pasted as is
+const CodeBlock = ({children}: {children?: ReactNode}) => {
+	const code = isValidElement<{children: string}>(children) ? children.props.children : '';
+
+	return (
+		<div className='code-block'>
+			<pre>{children}</pre>
+			<CopyButton text={code.trimEnd()} />
+		</div>
+	);
+};
+
 const MethodBlock = ({label, markdown, text}: {label: string; markdown: string; text: string}) => {
 	return (
 		<div style={{marginBottom: 24}}>
@@ -89,14 +103,14 @@ const MethodBlock = ({label, markdown, text}: {label: string; markdown: string; 
 				display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6,
 			}}>
 				<div style={sectionLabel}>{label}</div>
-				<CopyButton text={text} />
+				{!markdown.includes('```') && <CopyButton text={text} />}
 			</div>
 			<div style={{
 				background: 'var(--block-bg)', border: '1px solid var(--block-border)',
 				borderRadius: 4, padding: '14px 16px', overflowX: 'auto',
 			}}>
 				<div className='md-content'>
-					<Markdown>{markdown}</Markdown>
+					<Markdown components={{pre: CodeBlock}}>{markdown}</Markdown>
 				</div>
 			</div>
 		</div>
